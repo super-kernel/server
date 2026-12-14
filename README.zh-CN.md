@@ -67,8 +67,7 @@ final readonly class AnnounceStart implements ListenerInterface
 构建项目并启动它：
 
 ```bash
-skernel build
-php bin/bootstrap.php swoole:start
+skernel run swoole:start
 ```
 
 它会在服务器的启动日志行之前打印 `Accepting connections on 127.0.0.1:9600`。按 Ctrl+C 停止服务器。
