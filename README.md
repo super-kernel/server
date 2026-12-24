@@ -113,7 +113,7 @@ It prints `Accepting connections on 127.0.0.1:9600` before the server's startup 
 
 ## Documentation
 
-The developer documentation covers the configuration rules, protocol handlers, callback events, user processes, starting the server yourself, the error messages, and what not to do: [SuperKernel Server](https://github.com/super-kernel/.github/blob/main/docs/components/server.md).
+The developer documentation covers the configuration rules, protocol handlers, callback events, user processes, starting the server yourself, the error messages, and what not to do: [SuperKernel Server](https://github.com/super-kernel/.github/blob/main/docs/en/components/server.md).
 
 ## License
 

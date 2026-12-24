@@ -113,7 +113,7 @@ skernel run swoole:start
 
 ## 文档
 
-开发者文档介绍了配置规则、协议处理器、回调事件、用户进程、自行启动服务器、错误消息以及不要这样做的事项：[SuperKernel Server](https://github.com/super-kernel/.github/blob/main/docs/components/server.zh-CN.md)。
+开发者文档介绍了配置规则、协议处理器、回调事件、用户进程、自行启动服务器、错误消息以及不要这样做的事项：[SuperKernel Server](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/server.md)。
 
 ## 许可证
 
