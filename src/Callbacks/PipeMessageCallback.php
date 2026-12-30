@@ -9,6 +9,7 @@ use SuperKernel\Server\Event\Callbacks\OnPipeMessage;
 use Swoole\Server;
 use Swoole\Server\PipeMessage;
 
+/** @internal Adapts Swoole's native callback to the OnPipeMessage event; listen to that event instead. */
 final readonly class PipeMessageCallback
 {
     public function __construct(private EventDispatcherInterface $eventDispatcher)

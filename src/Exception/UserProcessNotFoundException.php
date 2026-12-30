@@ -6,6 +6,6 @@ namespace SuperKernel\Server\Exception;
 
 use OutOfBoundsException;
 
-final class UserProcessNotFoundException extends OutOfBoundsException implements SwooleServerExceptionInterface
+final class UserProcessNotFoundException extends OutOfBoundsException implements ServerExceptionInterface
 {
 }

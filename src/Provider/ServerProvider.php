@@ -27,6 +27,7 @@ use function count;
 use function sprintf;
 use function Swoole\Coroutine\run;
 
+/** @internal The container binds it to ServerInterface; inject that interface instead. */
 #[Provider(ServerInterface::class)]
 final class ServerProvider implements ServerInterface
 {

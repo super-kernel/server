@@ -8,6 +8,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use SuperKernel\Server\Event\Callbacks\OnStart;
 use Swoole\Server;
 
+/** @internal Adapts Swoole's native callback to the OnStart event; listen to that event instead. */
 final readonly class StartCallback
 {
     public function __construct(private EventDispatcherInterface $eventDispatcher)

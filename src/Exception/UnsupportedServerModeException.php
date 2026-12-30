@@ -6,6 +6,6 @@ namespace SuperKernel\Server\Exception;
 
 use RuntimeException;
 
-final class UnsupportedServerModeException extends RuntimeException implements SwooleServerExceptionInterface
+final class UnsupportedServerModeException extends RuntimeException implements ServerExceptionInterface
 {
 }

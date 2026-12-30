@@ -22,6 +22,7 @@ use function get_debug_type;
 use function is_string;
 use function sprintf;
 
+/** @internal The container calls it for SwooleServerConfigInterface; inject that interface instead. */
 #[FactoryProvider(SwooleServerConfigInterface::class)]
 final readonly class SwooleServerConfigProvider
 {

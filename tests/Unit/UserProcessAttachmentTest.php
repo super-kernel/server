@@ -102,7 +102,7 @@ final class UserProcessAttachmentTest extends TestCase
             });
         $manager = $this->prepareManager([
             ConfiguredUserProcess::class => [
-                new UserProcess('workers', workNums: 2),
+                new UserProcess('workers', workerNum: 2),
             ],
         ], $container);
         $server = new UserProcessServer();

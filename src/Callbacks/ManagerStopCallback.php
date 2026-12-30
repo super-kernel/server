@@ -8,6 +8,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use SuperKernel\Server\Event\Callbacks\OnManagerStop;
 use Swoole\Server;
 
+/** @internal Adapts Swoole's native callback to the OnManagerStop event; listen to that event instead. */
 final readonly class ManagerStopCallback
 {
     public function __construct(private EventDispatcherInterface $eventDispatcher)

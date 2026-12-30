@@ -33,8 +33,8 @@ final class UserProcessManagerProviderTest extends TestCase
         $binding = new ReflectionClass(UserProcessManagerProvider::class)
             ->getAttributes(FactoryProvider::class)[0]->newInstance();
         self::assertSame(UserProcessManagerInterface::class, $binding->className);
-        $enabled = new UserProcess('enabled', workNums: 2, enableCoroutine: true);
-        $zero = new UserProcess('zero', workNums: 0);
+        $enabled = new UserProcess('enabled', workerNum: 2, enableCoroutine: true);
+        $zero = new UserProcess('zero', workerNum: 0);
         $annotations = $this->createMock(AnnotationCollectorInterface::class);
         $annotations->expects(self::once())->method('getClassesWithAttribute')->with(UserProcess::class)->willReturn([
             ConfiguredUserProcess::class => [
@@ -78,8 +78,8 @@ final class UserProcessManagerProviderTest extends TestCase
         $manager = $this->prepareManager([
             ConfiguredUserProcess::class => [
                 new UserProcess('single'),
-                new UserProcess('workers', workNums: 2),
-                new UserProcess('zero', workNums: 0),
+                new UserProcess('workers', workerNum: 2),
+                new UserProcess('zero', workerNum: 0),
             ],
         ], $container);
 
@@ -102,8 +102,8 @@ final class UserProcessManagerProviderTest extends TestCase
         $attribute = new ReflectionClass(ConfiguredUserProcess::class)
             ->getAttributes(UserProcess::class)[0]->newInstance();
         self::assertNull($attribute->name);
-        self::assertSame(1, $attribute->workNums);
-        self::assertFalse($attribute->enableCoroutine);
+        self::assertSame(1, $attribute->workerNum);
+        self::assertNull($attribute->enableCoroutine);
         $task = new class() implements UserProcessInterface {
             public bool $enabled = true;
             public bool $redirectStdinStdout = false;
@@ -122,7 +122,7 @@ final class UserProcessManagerProviderTest extends TestCase
                 $attribute,
             ],
             $task::class => [
-                new UserProcess(workNums: 2),
+                new UserProcess(workerNum: 2),
             ],
         ], $container);
 
@@ -137,7 +137,7 @@ final class UserProcessManagerProviderTest extends TestCase
     }
 
     /** @throws Throwable When fixture setup or the operation under test throws */
-    public function testDefaultCoroutineSettingOverridesTheTaskPreference(): void
+    public function testAnOmittedCoroutineSettingInheritsTheTaskPreference(): void
     {
         $task = new ConfiguredUserProcess('/unused', enableCoroutine: true);
         $container = $this->createStub(ContainerInterface::class);
@@ -145,6 +145,22 @@ final class UserProcessManagerProviderTest extends TestCase
         $manager = $this->prepareManager([
             ConfiguredUserProcess::class => [
                 new UserProcess('worker'),
+            ],
+        ], $container);
+
+        self::assertTrue($manager->all()['worker']->enableCoroutine);
+        self::assertTrue($task->enableCoroutine);
+    }
+
+    /** @throws Throwable When fixture setup or the operation under test throws */
+    public function testAnExplicitCoroutineSettingOverridesTheTaskPreference(): void
+    {
+        $task = new ConfiguredUserProcess('/unused', enableCoroutine: true);
+        $container = $this->createStub(ContainerInterface::class);
+        $container->method('get')->willReturn($task);
+        $manager = $this->prepareManager([
+            ConfiguredUserProcess::class => [
+                new UserProcess('worker', enableCoroutine: false),
             ],
         ], $container);
 
@@ -166,12 +182,12 @@ final class UserProcessManagerProviderTest extends TestCase
 
     /** @throws Throwable When fixture setup or the operation under test throws */
     #[DataProvider('invalidDeclarations')]
-    public function testRejectsInvalidClassesEvenWithZeroWorkers(int $workNums): void
+    public function testRejectsInvalidClassesEvenWithZeroWorkers(int $workerNum): void
     {
         $annotations = $this->createStub(AnnotationCollectorInterface::class);
         $annotations->method('getClassesWithAttribute')->willReturn([
             InvalidUserProcess::class => [
-                new AttributeMetadata(new UserProcess('invalid', $workNums)),
+                new AttributeMetadata(new UserProcess('invalid', $workerNum)),
             ],
         ]);
         $container = $this->createMock(ContainerInterface::class);
@@ -219,10 +235,10 @@ final class UserProcessManagerProviderTest extends TestCase
     }
 
     #[DataProvider('invalidMetadata')]
-    public function testRejectsInvalidMetadata(string $name, int $workNums): void
+    public function testRejectsInvalidMetadata(string $name, int $workerNum): void
     {
         $this->expectException(InvalidArgumentException::class);
-        new UserProcess($name, $workNums);
+        new UserProcess($name, $workerNum);
     }
 
     /** @throws Throwable When fixture setup or the operation under test throws */
@@ -232,7 +248,7 @@ final class UserProcessManagerProviderTest extends TestCase
         $container->expects(self::never())->method('get');
         $manager = $this->prepareManager([
             ConfiguredUserProcess::class => [
-                new UserProcess(workNums: 0),
+                new UserProcess(workerNum: 0),
             ],
         ], $container);
         self::assertSame([], $manager->all());
@@ -271,7 +287,7 @@ final class UserProcessManagerProviderTest extends TestCase
         $container->expects(self::once())->method('get')->with(ConfiguredUserProcess::class)->willReturn($task);
         $manager = $this->prepareManager([
             ConfiguredUserProcess::class => [
-                new UserProcess('disabled', workNums: 2, enableCoroutine: true),
+                new UserProcess('disabled', workerNum: 2, enableCoroutine: true),
                 new UserProcess('also-disabled'),
             ],
         ], $container);
@@ -305,7 +321,7 @@ final class UserProcessManagerProviderTest extends TestCase
         $this->expectExceptionMessageIsOrContains('Duplicate user process name: job:1');
         $this->prepareManager([
             ConfiguredUserProcess::class => [
-                new UserProcess('job', workNums: 2),
+                new UserProcess('job', workerNum: 2),
                 new UserProcess('job:1'),
             ],
         ], $container);

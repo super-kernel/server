@@ -15,6 +15,7 @@ use Throwable;
 use function class_exists;
 use function sprintf;
 
+/** @internal The container calls it for Swoole\Coroutine\Server; inject ServerInterface or the native server instead. */
 #[FactoryProvider(CoroutineServer::class)]
 final readonly class CoroutineServerProvider
 {

@@ -1,6 +1,6 @@
 {
     "name": "super-kernel/server",
-    "description": "Swoole server startup services and console command for SuperKernel.",
+    "description": "Swoole server construction, startup, callback events, and user processes for SuperKernel.",
     "type": "library",
     "license": "MIT",
     "require": {
@@ -12,8 +12,7 @@
         "super-kernel/attribute": "self.version",
         "super-kernel/config": "self.version",
         "super-kernel/contract": "self.version",
-        "super-kernel/swoole": "dev-main || ^1.0.0-alpha.1",
-        "symfony/console": "^8.2.2"
+        "super-kernel/swoole": "dev-main || ^1.0.0-alpha.1"
     },
     "require-dev": {
         "ext-pcntl": "*",

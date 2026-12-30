@@ -18,6 +18,7 @@ use UnexpectedValueException;
 use function get_debug_type;
 use function sprintf;
 
+/** @internal Mounts the configured server on the main process; discovered through #[Listener]. */
 #[Listener]
 final readonly class MainProcessCreatedListener implements ListenerInterface
 {

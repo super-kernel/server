@@ -9,6 +9,7 @@ use SuperKernel\Server\Event\Callbacks\OnTask;
 use Swoole\Server;
 use Swoole\Server\Task;
 
+/** @internal Adapts Swoole's native callback to the OnTask event; listen to that event instead. */
 final readonly class TaskCallback
 {
     public function __construct(private EventDispatcherInterface $eventDispatcher)

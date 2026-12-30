@@ -9,6 +9,7 @@ use SuperKernel\Server\Event\Callbacks\OnFinish;
 use Swoole\Server;
 use Swoole\Server\TaskResult;
 
+/** @internal Adapts Swoole's native callback to the OnFinish event; listen to that event instead. */
 final readonly class FinishCallback
 {
     public function __construct(private EventDispatcherInterface $eventDispatcher)
