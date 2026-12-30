@@ -97,14 +97,15 @@ It prints `Accepting connections on 127.0.0.1:9600` before the server's startup 
 | `SuperKernel\Server\Event\Callbacks\OnPipeMessage` | Event | Swoole's `pipeMessage` callback, with the message. |
 | `SuperKernel\Server\Event\Callbacks\OnBeforeReload` | Event | Swoole's `beforeReload` callback. |
 | `SuperKernel\Server\Event\Callbacks\OnAfterReload` | Event | Swoole's `afterReload` callback. |
-| `SuperKernel\Server\Attribute\UserProcess` | Attribute | Declares a user process with an optional name, a worker count, and coroutine support. |
+| `SuperKernel\Server\Attribute\UserProcess` | Attribute | Declares a user process with an optional `name`, a worker count `workerNum`, and `enableCoroutine`, which, when omitted, follows the class's own `enableCoroutine`. |
 | `SuperKernel\Server\Contract\UserProcessInterface` | Interface | Implemented by a user process: its options and `execute()`. |
 | `SuperKernel\Server\Contract\UserProcessManagerInterface` | Interface | Registers and looks up user processes before the server starts. |
 | `SuperKernel\Server\Definition\UserProcessDefinition` | Class | Wraps a callback with its own user-process options. |
+| `SuperKernel\Server\Exception\ServerExceptionInterface` | Interface | Implemented by every exception of the package. |
 
 ## Behavior to know
 
-- `swoole:start` reads and validates the configuration even when `enable()` returns `false`; without a declared source, or with `enable()` returning `false`, it starts no server. An invalid configuration fails with a `SuperKernel\Di\Exception\ResolutionException` whose previous exception is a `SuperKernel\Server\Exception\InvalidServerConfigurationException`, for example `Listener name "http" at position 2 duplicates the listener at position 1.`
+- `swoole:start` reads and validates the configuration even when `enable()` returns `false`; without a declared source, or with `enable()` returning `false`, it starts no server. An invalid configuration raises `SuperKernel\Server\Exception\InvalidServerConfigurationException`, an `InvalidArgumentException`, for example `Listener name "http" at position 2 duplicates the listener at position 1.`
 - `start()` publishes `AfterMainServerCreated` and then `AfterServerCreated` for every listener before the server starts; an exception from a listener prevents the start. A second call raises `SuperKernel\Server\Exception\ServerStartException` with `The configured Swoole service may only be started once.`
 - A server that cannot be created, for example because its port is in use, makes `start()` raise `Unable to resolve the configured Swoole service from container entry Swoole\Server.`, with the cause as the previous exception; under `swoole:start` that ends the run.
 - The server always runs in the foreground: `daemonize` is set to `false` just before it starts, whatever the settings say.

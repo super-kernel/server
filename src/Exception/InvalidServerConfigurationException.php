@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 namespace SuperKernel\Server\Exception;
 
-use RuntimeException;
+use InvalidArgumentException;
+use Psr\Container\ContainerExceptionInterface;
 
-final class InvalidServerConfigurationException extends RuntimeException implements SwooleServerExceptionInterface
+/**
+ * Reports an application's SwooleServerConfigInterface source that breaks the Server configuration contract.
+ */
+final class InvalidServerConfigurationException extends InvalidArgumentException implements
+    ServerExceptionInterface,
+    ContainerExceptionInterface
 {
 }

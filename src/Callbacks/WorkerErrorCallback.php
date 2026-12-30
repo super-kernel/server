@@ -9,6 +9,7 @@ use SuperKernel\Server\Event\Callbacks\OnWorkerError;
 use Swoole\Server;
 use Swoole\Server\StatusInfo;
 
+/** @internal Adapts Swoole's native callback to the OnWorkerError event; listen to that event instead. */
 final readonly class WorkerErrorCallback
 {
     public function __construct(private EventDispatcherInterface $eventDispatcher)

@@ -45,6 +45,7 @@ use const PHP_ZTS;
 use const SWOOLE_BASE;
 use const SWOOLE_PROCESS;
 
+/** @internal The container calls it for Swoole\Server; inject ServerInterface or the native server instead. */
 #[FactoryProvider(Server::class)]
 final readonly class SwooleServerProvider
 {

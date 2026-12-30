@@ -8,6 +8,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use SuperKernel\Server\Event\Callbacks\OnAfterReload;
 use Swoole\Server;
 
+/** @internal Adapts Swoole's native callback to the OnAfterReload event; listen to that event instead. */
 final readonly class AfterReloadCallback
 {
     public function __construct(private EventDispatcherInterface $eventDispatcher)

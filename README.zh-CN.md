@@ -97,14 +97,15 @@ skernel run swoole:start
 | `SuperKernel\Server\Event\Callbacks\OnPipeMessage` | 事件 | Swoole 的 `pipeMessage` 回调，带有消息。 |
 | `SuperKernel\Server\Event\Callbacks\OnBeforeReload` | 事件 | Swoole 的 `beforeReload` 回调。 |
 | `SuperKernel\Server\Event\Callbacks\OnAfterReload` | 事件 | Swoole 的 `afterReload` 回调。 |
-| `SuperKernel\Server\Attribute\UserProcess` | 注解 | 声明一个用户进程，可带名称、工作进程数量和协程支持。 |
+| `SuperKernel\Server\Attribute\UserProcess` | 注解 | 声明一个用户进程，可带可选的 `name`、工作进程数量 `workerNum` 和 `enableCoroutine`；省略 `enableCoroutine` 时沿用类自身的 `enableCoroutine`。 |
 | `SuperKernel\Server\Contract\UserProcessInterface` | 接口 | 由用户进程实现：它的选项和 `execute()`。 |
 | `SuperKernel\Server\Contract\UserProcessManagerInterface` | 接口 | 在服务器启动之前注册和查找用户进程。 |
 | `SuperKernel\Server\Definition\UserProcessDefinition` | 类 | 用自己的用户进程选项包装一个回调。 |
+| `SuperKernel\Server\Exception\ServerExceptionInterface` | 接口 | 本包的每个异常都实现它。 |
 
 ## 需要了解的行为
 
-- 即使 `enable()` 返回 `false`，`swoole:start` 也会读取并校验配置；没有声明配置源，或者 `enable()` 返回 `false` 时，它不会启动服务器。无效的配置会以 `SuperKernel\Di\Exception\ResolutionException` 失败，其前一个异常为 `SuperKernel\Server\Exception\InvalidServerConfigurationException`，例如 `Listener name "http" at position 2 duplicates the listener at position 1.`
+- 即使 `enable()` 返回 `false`，`swoole:start` 也会读取并校验配置；没有声明配置源，或者 `enable()` 返回 `false` 时，它不会启动服务器。无效的配置会抛出 `SuperKernel\Server\Exception\InvalidServerConfigurationException`（一个 `InvalidArgumentException`），例如 `Listener name "http" at position 2 duplicates the listener at position 1.`
 - `start()` 在服务器启动之前先发布 `AfterMainServerCreated`，再为每个监听器发布 `AfterServerCreated`；监听器抛出的异常会阻止启动。第二次调用会抛出 `SuperKernel\Server\Exception\ServerStartException`，消息为 `The configured Swoole service may only be started once.`
 - 无法创建服务器时（例如端口已被占用），`start()` 会抛出 `Unable to resolve the configured Swoole service from container entry Swoole\Server.`，原因作为前一个异常（previous）；在 `swoole:start` 下，这会结束本次运行。
 - 服务器始终在前台运行：无论设置如何，`daemonize` 都会在启动之前被设为 `false`。

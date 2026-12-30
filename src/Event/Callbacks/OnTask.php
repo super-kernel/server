@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace SuperKernel\Server\Event\Callbacks;
 
+use SuperKernel\Contract\EventInterface;
 use Swoole\Server;
 use Swoole\Server\Task;
 
 /**
  * Handles Swoole's optional main Server task callback.
  */
-final class OnTask
+final class OnTask implements EventInterface
 {
     /**
      * A listener may set a non-null value to deliver it through Swoole's task-finish behavior.

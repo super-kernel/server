@@ -17,12 +17,13 @@ use SuperKernel\Server\Manager\UserProcessManager;
 
 use function is_a;
 
+/** @internal The container calls it for UserProcessManagerInterface; inject that interface instead. */
 #[FactoryProvider(UserProcessManagerInterface::class)]
 final class UserProcessManagerProvider
 {
     /**
      * @throws InvalidArgumentException    if a marked class or a pipe type is invalid
-     * @throws ContainerExceptionInterface if the container cannot resolve a task with nonzero workNums
+     * @throws ContainerExceptionInterface if the container cannot resolve a task with nonzero workerNum
      * @throws LogicException              if names collide or registration exceeds 1024 workers
      */
     public function __invoke(
@@ -38,12 +39,12 @@ final class UserProcessManagerProvider
             $task = null;
             foreach ($attributes as $metadata) {
                 $attribute = $metadata->attribute();
-                if (0 === $attribute->workNums) {
+                if (0 === $attribute->workerNum) {
                     continue;
                 }
                 $task ??= $container->get($class);
                 $manager->addBatch(
-                    $attribute->workNums,
+                    $attribute->workerNum,
                     $task,
                     $attribute->enableCoroutine,
                     $attribute->name ?? $class,

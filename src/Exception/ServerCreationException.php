@@ -6,6 +6,6 @@ namespace SuperKernel\Server\Exception;
 
 use RuntimeException;
 
-final class ServerCreationException extends RuntimeException implements SwooleServerExceptionInterface
+final class ServerCreationException extends RuntimeException implements ServerExceptionInterface
 {
 }
